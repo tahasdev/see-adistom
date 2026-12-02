@@ -1,0 +1,15 @@
+{
+  "name": "@cmn/common",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./components/RestaurantTables/PlanView/index.jsx",
+  "exports": {
+    "./components/RestaurantTables/PlanView": "./components/RestaurantTables/PlanView/index.jsx",
+    "./components/RestaurantTables/PlanView/CustomerScreen": "./components/RestaurantTables/PlanView/CustomerScreen/index.jsx",
+    "./*": "./*"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "e-defter-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "dev/local/index.ts",
+  "scripts": {
+    "dev:main": "deno run -A --env --watch dev/local/index.ts",
+    "dev:valego": "deno run -A --env --watch dev/local_valego/index.ts",
+    "deploy:valego": "supabase functions deploy valego --project-ref bieakvhujfnxxlaxvpmi --no-verify-jwt",
+    "deploy:main": "supabase functions deploy api --project-ref tmfkmckyjvwssxhvbrlx --no-verify-jwt",
+    "secrets:main": "supabase secrets set --project-ref tmfkmckyjvwssxhvbrlx --env-file .env",
+    "secrets:valego": "supabase secrets set --project-ref bieakvhujfnxxlaxvpmi --env-file .env.valego",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio",
+    "clear:orders": "deno run -A --env dev/scripts/clear_store_orders.ts"
+  },
+  "dependencies": {
+    "@hono/arktype-validator": "^2.0.1",
+    "@hono/node-server": "^1.13.7",
+    "@supabase/supabase-js": "^2.105.1",
+    "arktype": "^2.2.3",
+    "dotenv": "^16.6.1",
+    "drizzle-orm": "^0.38.2",
+    "hono": "^4.6.14",
+    "jose": "^5.9.6",
+    "postgres": "^3.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "cross-env": "^10.1.0",
+    "drizzle-kit": "^0.31.10",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

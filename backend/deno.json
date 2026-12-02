@@ -1,0 +1,5 @@
+{
+  "imports": {
+    "@comet/types": "./comet/types/index.ts"
+  }
+}

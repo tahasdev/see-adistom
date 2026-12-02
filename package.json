@@ -1,0 +1,43 @@
+{
+  "name": "crm-monorepo",
+  "private": true,
+  "workspaces": [
+    "panel",
+    "customerpage",
+    "common",
+    "backend"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev:main --workspace=backend",
+    "dev:panel": "npm run dev --workspace=panel -- --host",
+    "dev:customer": "npm run dev --workspace=customerpage",
+    "dev": "concurrently -n \"BACKEND,PANEL,CUSTOMER\" -c \"cyan,magenta,yellow\" \"npm:dev:backend\" \"npm:dev:panel\" \"npm:dev:customer\""
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.2.2",
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.38.0",
+    "lucide-react": "^1.7.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "tailwind-merge": "^3.5.0",
+    "tailwindcss": "^4.2.2",
+    "vite-plugin-pwa": "^1.3.0"
+  },
+  "overrides": {
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "@react-aria/focus": {
+      "react": "19.2.4"
+    },
+    "@react-aria/interactions": {
+      "react": "19.2.4"
+    },
+    "@floating-ui/react": {
+      "react": "19.2.4"
+    }
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.5"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "outDir": "./dist",
+    "baseUrl": ".",
+    "paths": {
+      "@comet/types": ["./comet/types/index.ts"],
+      "@comet/types/*": ["./comet/types/*"]
+    }
+  },
+  "include": [
+    "comet/**/*",
+    "dev/**/*",
+    "supabase/functions/_shared/**/*"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}
